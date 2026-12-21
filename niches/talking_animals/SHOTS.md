@@ -27,4 +27,3 @@ The fox example also has two dedicated shots. `reverse` looks over the fox’s s
 2. Stage the setup, proof and reaction separately. For example a late rabbit opens a letter, sees a bear already waiting in the garden, then hides behind the letter. Extend the prop animation locally if required. Keep clothing and props consistent.
 3. Use short spoken phrases. Put a new visual idea on a change in meaning, roughly every two to four seconds. Let the viewer read a wide shot before moving close. Keep the punchline in the picture.
 4. Review stills of the hook, prop, turn and payoff at phone size. Adjust zoom or position for long ears and extended paws. Play back the final line with sound.
-

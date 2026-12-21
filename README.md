@@ -1,10 +1,12 @@
-[![Faceless Studio — download the 1 minute 56 second video walkthrough](examples/tutorial.gif)](https://github.com/mas0ng/faceless-studio/releases/download/v1.0.0/Faceless-Studio-Tutorial.mp4)
+[![Faceless Studio — download the 2 minute 8 second video walkthrough](examples/tutorial.gif)](https://github.com/mas0ng/faceless-studio/releases/download/v1.1.0/Faceless-Studio-Tutorial.mp4)
 
 # Faceless Studio
 
+[English subtitles](https://github.com/mas0ng/faceless-studio/releases/download/v1.1.0/Faceless-Studio-English.srt) · [Watch the example MP4](https://github.com/mas0ng/faceless-studio/releases/download/v1.1.0/Night-Guard.mp4)
+
 **Turn a voice recording into a captioned animal short.** Choose a character, describe its personality and let your agent plan the shots. The first niche is **Talking Animals**.
 
-[**Download the tutorial** · MP4, 1080p, 1:56](https://github.com/mas0ng/faceless-studio/releases/download/v1.0.0/Faceless-Studio-Tutorial.mp4) &nbsp; · &nbsp; [Copy the prompt](#copy-this-starter-prompt) &nbsp; · &nbsp; [Render locally](#render-on-your-computer)
+[**Download the tutorial** · MP4, 1080p, 2:08](https://github.com/mas0ng/faceless-studio/releases/download/v1.1.0/Faceless-Studio-Tutorial.mp4) &nbsp; · &nbsp; [Copy the prompt](#copy-this-starter-prompt) &nbsp; · &nbsp; [Render locally](#render-on-your-computer)
 
 On your PC, open the [ChatGPT desktop app](https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app), select **Codex** and choose an empty project folder. You can also open **Claude Code** in an empty folder.
 
@@ -36,15 +38,15 @@ Change the last line to describe your animal, accent and personality. Keep **Tal
 
 | Time | Chapter |
 | --- | --- |
-| 0:00 | Meet the night guard |
-| 0:07 | Select Codex or Claude Code |
-| 0:17 | Open GitHub and copy the prompt |
-| 0:28 | Pick the niche, animal, accent and personality |
-| 0:51 | Choose the duration |
-| 0:59 | Check ElevenLabs and approve a voice |
-| 1:09 | Generate and return a take manually |
-| 1:27 | Render, check captions and export |
-| 1:43 | See the punchline |
+| 0:00 | Cleaning Day and Six Hours on the Wheel from @jamaihammy |
+| 0:25 | Set up an empty Codex project |
+| 0:38 | Copy the prompt and choose a character |
+| 0:57 | Choose the duration and check voice access |
+| 1:11 | Generate and return a recording manually |
+| 1:32 | Direct the action and reaction with two cameras |
+| 1:43 | Watch the full Night Guard short |
+
+The GitHub shots are screen captures. The Codex transcript excerpts come from a real run in a fresh folder. The two creator references are excerpts from earlier productions. The fox video is the actual cinema export.
 
 </details>
 
@@ -90,6 +92,14 @@ The still works without audio. Save the matching voiceover and personalized plan
 Add `--draft` for a quick 540 × 960 preview. FFmpeg comes from PATH or imageio-ffmpeg on supported systems. Use a local FFmpeg build with libx264 if no binary is available. Cinema mode uses OpenGL 3.3. Add `--classic` to use the simplified CPU portrait renderer without camera cuts or extra props. Neither mode needs Blender.
 
 ## Make the example
+
+To follow the tutorial with the same shots, choose **20-30s** and send the following after the starter prompt.
+
+```text
+Use examples/fox.txt and the cinema plan in examples/fox.json.
+Show me the script and wait for my recording. Then adapt the timing
+to my audio, check the first and last shots and render the full MP4.
+```
 
 Record [the fox script](examples/fox.txt) in about 22 seconds. [The example plan](examples/fox.json) has specific timings for one take. Adjust `at` to your recording or remove every `at` to estimate pauses automatically. The renderer uses voice energy to animate the jaw. It does not transcribe audio or generate speech. Always check captions against the take.
 
