@@ -1,6 +1,12 @@
+[![Faceless Studio — download the 1 minute 56 second video walkthrough](examples/tutorial.gif)](https://github.com/mas0ng/faceless-studio/releases/download/v1.0.0/Faceless-Studio-Tutorial.mp4)
+
 # Faceless Studio
 
-Turn one voice recording into a talking animal short. The first niche is **Talking Animals**. Use the same prompt in ChatGPT or Claude Code.
+**Turn a voice recording into a captioned animal short.** Choose a character, describe its personality and let your agent plan the shots. The first niche is **Talking Animals**.
+
+[**Download the tutorial** · MP4, 1080p, 1:56](https://github.com/mas0ng/faceless-studio/releases/download/v1.0.0/Faceless-Studio-Tutorial.mp4) &nbsp; · &nbsp; [Copy the prompt](#copy-this-starter-prompt) &nbsp; · &nbsp; [Render locally](#render-on-your-computer)
+
+On your PC, open the [ChatGPT desktop app](https://help.openai.com/en/articles/20001276-moving-to-the-new-chatgpt-desktop-app), select **Codex** and choose an empty project folder. You can also open **Claude Code** in an empty folder.
 
 ## Copy this starter prompt
 
@@ -16,11 +22,38 @@ Change the last line to describe your animal, accent and personality. Keep **Tal
 
 ## What happens next
 
-1. Pick **20-30s**, **30-40s**, **40-60s** or **Just over 1 min** (61–75 seconds).
-2. Review your script. Your agent checks whether it can actually use ElevenLabs. If connected, choose a voice and approve credit use. Otherwise, paste the dialogue into your own voice generator and upload the MP3 or WAV to the same chat. Your own recording works too.
-3. The agent makes a shot plan, previews it and renders a vertical 1080 × 1920 MP4 with captions and sound. Use voices you have permission to use. No API key is needed by the renderer.
+| Step | Your part | What the agent does |
+| --- | --- | --- |
+| 01 · Length | Pick **20-30s**, **30-40s**, **40-60s** or **Just over 1 min** | Waits for your choice before writing the script. The last option targets 61–75 seconds. |
+| 02 · Story | Review the dialogue | Writes a hook, builds the joke and checks for an active ElevenLabs connection. |
+| 03 · Voice | Choose a voice and approve credits, or supply your own recording | Generates an approved take if connected. Otherwise it gives you the script and waits for your MP3 or WAV. |
+| 04 · Export | Check the timing and captions | Animates the character, adds subtitles and renders a **1080 × 1920** vertical MP4 with audio. |
 
-**Access varies by chat.** Direct rendering needs file access and Python execution with the dependencies below. If your chat cannot fetch GitHub, [download the ZIP](https://github.com/mas0ng/faceless-studio/archive/refs/heads/main.zip) and attach it with the prompt. If code execution is unavailable, ask for your `plan.json` and follow the local steps. A link alone cannot enable missing tools.
+**No voice connection?** Copy only the dialogue into your preferred voice generator. Pick the accent, generate your take, then attach the audio in the same conversation or give the agent a local path. Use voices you have permission to use. The renderer needs no API key.
+
+<details>
+<summary><strong>Video chapters</strong></summary>
+
+| Time | Chapter |
+| --- | --- |
+| 0:00 | Meet the night guard |
+| 0:07 | Select Codex or Claude Code |
+| 0:17 | Open GitHub and copy the prompt |
+| 0:28 | Pick the niche, animal, accent and personality |
+| 0:51 | Choose the duration |
+| 0:59 | Check ElevenLabs and approve a voice |
+| 1:09 | Generate and return a take manually |
+| 1:27 | Render, check captions and export |
+| 1:43 | See the punchline |
+
+</details>
+
+<details>
+<summary><strong>What if downloads or execution are blocked?</strong></summary>
+
+Direct rendering needs local file access, Python and permission to run the renderer. If GitHub is blocked, [download the ZIP](https://github.com/mas0ng/faceless-studio/archive/refs/heads/main.zip) and attach it with the prompt, or extract it into your project and ask the agent to follow `START_HERE.md`. If execution is unavailable, ask for the personalized `plan.json` and follow the steps below.
+
+</details>
 
 ## Render on your computer
 
