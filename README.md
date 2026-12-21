@@ -87,7 +87,7 @@ The still works without audio. Save the matching voiceover and personalized plan
 .venv/bin/python studio.py work/plan.json work/video.mp4 --audio work/voice.mp3
 ```
 
-Add `--draft` for a quick 540 × 960 preview. FFmpeg comes from PATH or imageio-ffmpeg on supported systems. Use a local FFmpeg build with libx264 if no binary is available. No GPU or Blender required.
+Add `--draft` for a quick 540 × 960 preview. FFmpeg comes from PATH or imageio-ffmpeg on supported systems. Use a local FFmpeg build with libx264 if no binary is available. Cinema mode uses OpenGL 3.3. Add `--classic` to use the simplified CPU portrait renderer without camera cuts or extra props. Neither mode needs Blender.
 
 ## Make the example
 
@@ -95,7 +95,7 @@ Record [the fox script](examples/fox.txt) in about 22 seconds. [The example plan
 
 ## Customize
 
-- [Shot plan reference](niches/talking_animals/FORMAT.md) covers eight built-in animals, three backgrounds, poses, colors and timing. Other species require extending the model.
+- [Shot plan reference](niches/talking_animals/FORMAT.md) covers eight built-in animals, six scene presets, poses, colors and timing. [Direct the action](niches/talking_animals/SHOTS.md) with camera cuts, props and a second character. Other species require extending the model.
 - [Agent instructions](START_HERE.md) route the prompt to the [Talking Animals skill](.claude/skills/animal-video/SKILL.md). Add future niches in their own folders under `niches/` with their own skill and register them in the entry point.
 - Run `python -m unittest discover -s tests` from the project root with the dependencies installed.
 - The bundled [Nunito typeface](https://github.com/google/fonts/tree/main/ofl/nunito) is distributed under its [SIL Open Font License](fonts/OFL.txt).

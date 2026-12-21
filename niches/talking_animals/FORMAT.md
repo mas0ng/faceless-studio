@@ -1,10 +1,11 @@
 # Talking Animals • Shot plan
 
-Use `examples/fox.json` as a timed sample. Write UTF-8 JSON. This minimal untimed plan illustrates the fields. Replace the short text with a complete script in short beats.
+Read [SHOTS.md](SHOTS.md) for cinema mode. Use `examples/fox.json` as a timed sample. Write UTF-8 JSON. This minimal untimed plan illustrates the fields. Replace the short text with a complete script in short beats.
 
 ```json
 {
   "animal": "cat",
+  "style": "cinema",
   "length": "20-30s",
   "scene": "garden",
   "scarf": "#6B46DE",

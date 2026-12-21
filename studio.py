@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 import numpy as np
-from niches.talking_animals.stage import CAST, SCENES, POSES, frame
+from niches.talking_animals.stage import CAST, SCENES, POSES, SHOTS, ACTIONS, frame
 
 LENGTHS = {"20-30s": (20, 30), "30-40s": (30, 40), "40-60s": (40, 60), "Just over 1 min": (61, 75)}
 RATE = 24000
@@ -21,6 +21,8 @@ def read_plan(path):
     for field, allowed in (("length", LENGTHS), ("animal", CAST), ("scene", SCENES)):
         if plan.get(field) not in allowed:
             raise ValueError(f"Choose {field} from {list(allowed)}")
+    if plan.get("style", "classic") not in ("cinema", "classic"):
+        raise ValueError("Choose cinema or classic.")
     beats = plan.get("beats", [])
     if not beats:
         raise ValueError("Include at least one caption beat.")
@@ -30,6 +32,14 @@ def read_plan(path):
             raise ValueError(f"Beat {i + 1} needs a caption of 1 to 65 characters.")
         if b.get("pose", "talk") not in POSES or b.get("scene", plan["scene"]) not in SCENES:
             raise ValueError(f"Unknown pose or scene on beat {i + 1}.")
+        if b.get("shot", "medium") not in SHOTS or b.get("action", "idle") not in ACTIONS:
+            raise ValueError(f"Unknown shot or action on beat {i + 1}.")
+        if b.get("partner", "fox") not in CAST:
+            raise ValueError("Choose a partner from the cast.")
+        if b.get("prop") not in (None, "key", "phone", "letter", "carrot"):
+            raise ValueError("Choose a supported handheld prop.")
+        if not -3.15 <= b.get("turn", 0) <= 3.15 or not -240 <= b.get("x", 0) <= 240:
+            raise ValueError("Check character position or turn.")
         if not 0.8 <= b.get("zoom", 1) <= 1.4:
             raise ValueError("Keep zoom between 0.8 and 1.4.")
         if "at" in b:
@@ -177,8 +187,11 @@ def render(plan, audio, output, scale, fps, allow_mismatch=False):
             try:
                 for i, level in enumerate(mouth):
                     t = i / fps
-                    beat = plan["beats"][bisect.bisect_right(starts, t) - 1]
-                    image = frame(plan, beat, t, round(float(level) * 20) / 20, scale)
+                    index = bisect.bisect_right(starts, t) - 1
+                    beat = plan["beats"][index]
+                    image = frame(
+                        plan, beat, t, round(float(level) * 20) / 20, scale, t - starts[index]
+                    )
                     proc.stdin.write(image.tobytes())
             finally:
                 proc.stdin.close()
@@ -198,8 +211,20 @@ def main():
     parser.add_argument(
         "--accept-length", action="store_true", help="Allow a different recording length"
     )
+    parser.add_argument("--classic", action="store_true", help="Force the CPU portrait renderer")
     args = parser.parse_args()
     plan = read_plan(args.plan)
+    if args.classic:
+        plan["style"] = "classic"
+    if plan.get("style") == "cinema":
+        try:
+            from niches.talking_animals.cinema import device
+
+            device(1 if args.draft else 2)
+        except Exception as exc:
+            parser.error(
+                f"Cinema needs a working OpenGL 3.3 context ({exc}). Try --classic for the simplified CPU version."
+            )
     scale = 1 if args.draft else 2
     if args.output.exists():
         parser.error("Output already exists. Choose a new filename.")
@@ -207,7 +232,7 @@ def main():
         if not 1 <= args.still <= len(plan["beats"]) or args.output.suffix.lower() != ".png":
             parser.error("Use a valid beat number and a PNG output.")
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        frame(plan, plan["beats"][args.still - 1], 0.5, 0.6, scale).save(args.output)
+        frame(plan, plan["beats"][args.still - 1], 0.5, 0.6, scale, 0.75).save(args.output)
     elif args.audio and args.output.suffix.lower() == ".mp4":
         render(plan, args.audio, args.output, scale, 15 if args.draft else 30, args.accept_length)
     else:

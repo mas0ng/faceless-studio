@@ -19,7 +19,9 @@ CAST = {
     "hamster": ("#e48d39", "#fff2ce", "#884129", "#ff9698", "round", "teeth"),
     "mouse": ("#949bb8", "#fff4d9", "#3e3c60", "#ffa0a5", "big", "teeth"),
 }
-SCENES = ("night", "garden", "studio")
+SCENES = ("night", "garden", "studio", "gate", "mirror", "exit")
+SHOTS = ("wide", "medium", "reaction", "side", "insert", "reverse", "pair", "reveal")
+ACTIONS = ("idle", "hop", "enter", "dash", "turn")
 POSES = ("talk", "point", "shrug", "shock", "squint", "wave", "radio")
 INK = "#20182b"
 
@@ -271,8 +273,20 @@ def character(st, animal, pose, accent, t, mouth, badge, palette):
     p(head, (-6, 10, 145), (6, 3, 2), "#ffd2c2")
 
 
-def frame(plan, beat, t, amplitude, scale=2):
-    im = background(beat.get("scene", plan["scene"]), scale).copy()
+def frame(plan, beat, t, amplitude, scale=2, local=None):
+    if plan.get("style") == "cinema":
+        from .cinema import shoot
+
+        return shoot(
+            plan,
+            beat,
+            t,
+            amplitude,
+            scale,
+            max(0, t - beat.get("at", 0)) if local is None else local,
+        )
+    scene = beat.get("scene", plan["scene"])
+    im = background(scene if scene in ("night", "garden", "studio") else "night", scale).copy()
     st = Stage()
     character(
         st,

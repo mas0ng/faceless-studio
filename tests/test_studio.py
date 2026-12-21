@@ -14,7 +14,25 @@ class StudioTests(unittest.TestCase):
     def setUp(self):
         self.plan = read_plan("examples/fox.json")
 
+    def test_classic(self):
+        self.plan["style"] = "classic"
+        self.assertEqual(frame(self.plan, self.plan["beats"][0], 0.8, 0.5, 1).size, (540, 960))
+
+    def test_cinema_coverage(self):
+        from niches.talking_animals.cinema import device
+
+        try:
+            device(1)
+        except Exception as error:
+            self.skipTest(str(error))
+        frames = [
+            np.asarray(frame(self.plan, b, b["at"] + 0.35, 0.5, 1)) for b in self.plan["beats"]
+        ]
+        self.assertTrue(all(np.std(im) > 20 for im in frames))
+        self.assertGreater(np.abs(frames[0].astype(float) - frames[-1]).mean(), 15)
+
     def test_cast(self):
+        self.plan["style"] = "classic"
         for i, name in enumerate(CAST):
             self.plan.update(animal=name, scene=SCENES[i % 3])
             self.assertEqual(frame(self.plan, self.plan["beats"][4], 0.7, 0.5, 1).size, (540, 960))
