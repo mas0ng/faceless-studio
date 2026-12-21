@@ -1,0 +1,14 @@
+work/
+.venv/
+__pycache__/
+*.pyc
+.env*
+*.mp3
+*.wav
+*.mp4
+*.mov
+*.m4a
+*.png
+.DS_Store
+.vscode/
+.idea/

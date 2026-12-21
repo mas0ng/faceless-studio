@@ -1,0 +1,99 @@
+{
+  "animal": "fox",
+  "badge": true,
+  "scene": "night",
+  "scarf": "#177e9e",
+  "length": "20-30s",
+  "beats": [
+    {
+      "at": 0,
+      "text": "First night as a security guard.",
+      "pose": "talk",
+      "zoom": 1.06
+    },
+    {
+      "at": 2.12,
+      "text": "Already caught a fox",
+      "pose": "point",
+      "zoom": 1.12
+    },
+    {
+      "at": 3.43,
+      "text": "trying to break in.",
+      "pose": "point",
+      "zoom": 1.14
+    },
+    {
+      "at": 4.63,
+      "text": "I said,",
+      "pose": "talk",
+      "zoom": 1.18
+    },
+    {
+      "at": 5.42,
+      "text": "Put your paws up!",
+      "pose": "shock",
+      "zoom": 1.04
+    },
+    {
+      "at": 6.88,
+      "text": "He did.",
+      "pose": "squint",
+      "zoom": 1.32
+    },
+    {
+      "at": 7.71,
+      "text": "I reached for my radio.",
+      "pose": "radio",
+      "zoom": 1
+    },
+    {
+      "at": 9.3,
+      "text": "So did he.",
+      "pose": "radio",
+      "zoom": 1.14
+    },
+    {
+      "at": 10.6,
+      "text": "Then I noticed",
+      "pose": "squint",
+      "zoom": 1.19
+    },
+    {
+      "at": 11.54,
+      "text": "he was wearing my wee badge.",
+      "pose": "point",
+      "zoom": 1.03
+    },
+    {
+      "at": 13.53,
+      "text": "I've spent forty minutes",
+      "pose": "talk",
+      "zoom": 1.13
+    },
+    {
+      "at": 15,
+      "text": "arresting my own reflection.",
+      "pose": "shrug",
+      "zoom": 1.04
+    },
+    {
+      "at": 17.08,
+      "text": "And the worst part?",
+      "pose": "squint",
+      "zoom": 1.32
+    },
+    {
+      "at": 18.4,
+      "text": "While I was busy with him,",
+      "pose": "talk",
+      "zoom": 1.03
+    },
+    {
+      "at": 19.98,
+      "text": "somebody stole the door.",
+      "pose": "shock",
+      "zoom": 1.13
+    }
+  ]
+}
